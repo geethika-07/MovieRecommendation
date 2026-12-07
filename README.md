@@ -169,21 +169,7 @@ The app runs at **http://localhost:5173**.
 
 ---
 
-## 🔌 API Overview
 
-All routes are prefixed with `/api`. 🔒 means a `Authorization: Bearer <token>` header is required.
-
-| Area | Endpoints |
-|---|---|
-| **Auth** | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` 🔒 |
-| **Binge** | `POST /binge` 🔒, `GET /binge` 🔒, `GET /binge/:id` 🔒 |
-| **Media** | `GET /media/:imdbId`, `GET /media/:imdbId/ai-summary`, `POST /media/:imdbId/collect` 🔒 |
-| **Collections** | `GET /collections` 🔒, `POST /collections` 🔒, `PATCH /collections/:id` 🔒, `POST /collections/:id/items` 🔒, `PATCH /collections/:id/items/:mediaId/status` 🔒, `DELETE /collections/:id/items/:mediaId` 🔒 |
-| **Tier lists** | `GET /tierlists` 🔒, `POST /tierlists` 🔒, `GET/PATCH/DELETE /tierlists/:id` 🔒, `PUT /tierlists/:id/items` 🔒 |
-| **Users** | `GET/PATCH /users/me` 🔒, `POST /users/me/avatar` 🔒, `POST /users/me/password` 🔒, `GET /users/search`, `GET /users/:userId` |
-| **Friends** | `GET /users/friends/list` 🔒, `POST /users/friends/request` 🔒, `POST /users/friends/respond` 🔒, `DELETE /users/friends/:friendId` 🔒 |
-
----
 
 ## 🗄️ Database
 
@@ -212,14 +198,3 @@ sqlite3 prisma/dev.db
 
 ---
 
-## 💡 Design Highlights
-
-- **Database-first caching:** a title is fetched from OMDB once, then served from the local database for every later user.
-- **Non-blocking AI:** adding a movie returns immediately; the Gemini review is generated in the background and the UI polls until it's ready.
-- **Bulk-replace tier saves:** the frontend owns the drag-and-drop state, and the backend stores the full snapshot, which avoids ordering bugs.
-- **Optional auth middleware:** public profiles work for guests and show more detail to logged-in users.
-
-
-- **Archee Jaiswal**
-
-Original project: [Aaryan-Degama/Blastoise](https://github.com/Aaryan-Degama/Blastoise)
