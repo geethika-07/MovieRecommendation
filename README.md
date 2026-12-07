@@ -43,17 +43,3 @@ Blastoise solves this by:
 
 ---
 
-## ⚠️ Project Status
-
-🚧 This project is currently in the **planning phase**.  
-Development has not started yet.
-
----
-
-## 👤 Author
-
-- **Aaryan Degama**
-- **Manas Singh**
-- **Jalendu Pandey**
-- **Geethika**
-- **Archee Jaiswal**
